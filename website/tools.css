@@ -1,0 +1,174 @@
+.planner .wrap{grid-template-columns:.89fr 1.11fr;gap:5vw;padding-block:clamp(126px,9.7vw,182px) 4vw;min-height:100svh;align-items:start}
+.plannerText{position:sticky;top:16vh;align-self:start;margin-top:clamp(62px,11vh,162px)}
+.planner{overflow:clip}
+.plannerText h1{font-size:clamp(4rem,6.65vw,8.75rem);max-width:8em;line-height:.97}
+.plannerText p:not(.eyebrow){max-width:26em}
+#plan{padding:clamp(20px,2.6vw,46px);box-shadow:0 20px 60px #00130836;align-self:center}
+#plan h2{margin:1.4rem 0 1.2rem;font-size:clamp(2.2rem,3.15vw,3.45rem)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.steps button{font-size:.95rem;padding:0 0 10px;border-bottom:3px solid #dcded7;color:#65726a}
+.steps [aria-current],.steps button:hover{border-color:#213f32;color:#1e372a;-webkit-text-stroke:.4px}
+.kind{display:grid;grid-template-columns:repeat(3,1fr);padding:4px;border-radius:9px;background:#ecece6}
+.kind button{border-radius:6px;padding:.5rem .2rem}
+.kind button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #22392824;-webkit-text-stroke:.35px}
+.field{display:flex;flex-flow:column;justify-content:space-between;font-size:.94rem;gap:5px;margin-top:.9rem;min-width:0;color:#38493d}
+.field select,.field input,.amount{font:1rem DM,Arial,sans-serif;color:var(--ink);background:white;border:1px solid #c0c8be;height:46px;border-radius:7px;min-width:0;width:100%;padding-inline:.85rem}
+.field .select{position:relative}
+.field .select:after{content:'';border:solid currentColor;border-width:0 1.5px 1.5px 0;width:7px;height:7px;position:absolute;right:16px;top:17px;transform:rotate(45deg);pointer-events:none}
+.read{padding:1.2rem 1.45rem;background:#e8eee5;color:#1d382c;border-radius:9px;margin:1.15rem 0 .4rem;line-height:1.4;overflow-wrap:anywhere}
+.read span{font-size:.92rem}
+.read strong{display:block;letter-spacing:-.04em;font:400 clamp(2.6rem,3.95vw,4.4rem)/1.1 var(--serif);font-variant-numeric:lining-nums;margin:.25rem 0 .45rem}
+.metrics{display:flex;gap:1rem;border-top:1px solid #bfccbd;padding-top:.75rem;margin-top:.8rem;font-size:.9rem;justify-content:space-between}
+.metrics b,.line b{font-weight:400;-webkit-text-stroke:.38px}
+#plan summary{font-size:.95rem;padding:.6rem 0;gap:.7rem}
+#plan summary:after{font-size:1.18rem}
+#plan details{border:0}
+.line{display:flex;justify-content:space-between;align-items:baseline;gap:.8rem;font-size:.94rem}
+.line b{white-space:nowrap}
+.bar{position:relative;padding-bottom:.5rem;margin:.6rem 0}
+.bar:after{content:'';height:4px;background:linear-gradient(90deg,#728970 var(--w),#e0e3db var(--w));position:absolute;inset:auto 0 0;border-radius:2px}
+#plan .btn{min-height:50px;white-space:normal}
+#plan .btn[disabled]{background:#737973;cursor:default}
+.note,.reference{font-size:.875rem;line-height:1.52;color:#536055;margin-top:.8rem}
+.note a{display:inline-block}
+#plan a.under{font-size:.88rem}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+.amount{display:flex;align-items:center;gap:.5rem}
+.amount span{color:#586351}
+.amount input{border:none;padding:0;height:42px;outline:none;background:none}
+.amount:focus-within{outline:2px solid #647b58}
+.amount:has([aria-invalid=true]){outline:2px solid #92480d}
+.check{display:flex;align-items:center;gap:10px;margin-top:1.1rem;cursor:pointer}
+.check input{accent-color:var(--ink);width:19px;height:19px;flex-shrink:0}
+.result{padding:1rem 1.25rem}
+.result strong{font-size:clamp(2rem,3vw,3.5rem)}
+.result .line+.line,.result .line+.big,.result .big+.line{border-top:1px solid #c4cfbf;padding-top:.5rem;margin-top:.5rem}
+.result .note{color:#415447}
+.contactline{display:flex;align-items:center;gap:.9rem;margin-top:1.2rem;border-top:1px solid var(--border);padding-top:1.25rem;line-height:1.4}
+.contactline img{object-fit:cover;border-radius:50%}
+.contactline a{font-size:.9rem}
+.ask>p:first-of-type{margin:.9rem 0 .4rem}
+#report{display:none}
+@media(max-width:1000px){
+ .planner .wrap{grid-template-columns: .78fr 1.22fr;gap:3vw}
+ .plannerText h1{font-size:3.8rem}
+}
+@media(max-width:850px){
+ .planner .wrap{display:block;padding:7rem 0 2.5rem;max-width:650px}
+ .plannerText{margin:0;position:static}
+ .plannerText p:not(.eyebrow),.plannerText .under{display:none}
+ .plannerText h1{font-size:clamp(2.5rem,8vw,4rem);max-width:none;margin:.7rem 0 1.6rem}
+ #plan{margin:0;scroll-margin-top:1rem;padding:clamp(16px,5vw,32px)}
+ .field{font-size:.89rem}
+ .read{padding:.95rem}
+ .note,.result .line,.result span,.reference,.line,.metrics{font-size:.875rem}
+ .duo{gap:.55rem}
+ .field input[type=date]{padding-inline:6px;font-size:1rem}
+ .kind button{font-size:.94rem}
+ #plan .btn{padding:.8rem .6rem}
+ #plan h2{font-size:2.15rem}
+}
+@media(max-width:410px){
+ .duo.dates{grid-template-columns:1fr;gap:0}
+ .metrics{display:grid;gap:.35rem}
+ .line{flex-wrap:wrap;gap:.1rem .45rem}
+ .field input,.amount{padding-inline:.55rem}
+ .amount input{padding:0}
+}
+@media print{
+ header,footer,.planner,.questions,.skip{display:none!important}
+ body{background:white;color:black;font-size:10pt;line-height:1.3}
+ #report{display:block}
+ #report h2{font-size:24pt}
+ #report h3{font-size:16pt;margin:10pt 0 4pt}
+ #report .read{border:1px solid #888;padding:10px;margin:8pt 0;break-inside:avoid}
+ #report .line,#report .note,#report span{font-size:9pt}
+ #report strong{font-size:16pt;margin:0}
+ #report p{margin:3pt 0}
+ #report .line+.line,#report .line+.big,#report .big+.line{margin:3pt 0 0;padding:3pt 0 0}
+}
+.specific{font-size:.93rem;margin:1rem 0 .25rem}
+#ask .select select{padding-right:2rem}
+@media(max-width:500px){#ask .select select{font-size:.94rem}}
+.planner .wrap{padding-block:clamp(115px,9.6vw,168px) clamp(38px,4vw,80px);align-items:center}
+.plannerText{margin-top:0;align-self:center;top:20vh}
+.plannerText h1{line-height:.98;margin-bottom:1.6rem;font-size:clamp(4rem,6.65vw,8rem)}
+.plannerText h1 em{display:block}
+.plannerText p:not(.eyebrow){max-width:23em}
+.advisor{display:inline-flex;align-items:center;gap:.85rem;margin-top:.55rem;line-height:1.35;font-size:1.1rem}
+.advisor small{display:block;font-size:.95rem}
+.advisor img{object-fit:cover;border-radius:50%}
+#plan{padding:clamp(1.45rem,2.3vw,2.6rem);max-width:605px;min-width:0}
+#plan h2{margin:1.2rem 0;font-size:clamp(2rem,3vw,3.15rem)}
+#plan .source{color:var(--soft);font-size:.83rem;margin:.65rem 0 .35rem}
+#plan .source a{font-size:inherit}
+#plan .read{margin:.9rem 0 .45rem;padding:1.05rem 1.25rem}
+#plan .read strong{margin:.25rem 0;font-size:clamp(2.4rem,3.5vw,3.9rem);line-height:1}
+#plan .result strong{font-size:clamp(2rem,2.8vw,3rem);line-height:1.1}
+#plan .metrics{margin-top:.65rem;padding-top:.65rem}
+#plan .specific{display:block;margin:.9rem auto .2rem;font-size:.95rem}
+#plan .note{margin-top:.72rem}
+#plan .steps button{padding-bottom:.6rem}
+#plan .field{margin-top:.78rem}
+#plan .btn{margin-top:.75rem}
+#plan .reference{margin:0}
+.field .select select{padding-right:2.1rem}
+.timing{border-top:1px solid var(--border);margin-top:1.1rem;padding-top:1rem}
+#contact{width:min(93vw,480px);padding:clamp(18px,2.2vw,34px)}
+#contact .contactline{padding:0;margin:0;border:0}
+#contact h2{font-size:1.85rem;letter-spacing:-.035em}
+#contact .field{margin:1.65rem 0 .8rem}
+#contact .close{font-size:1.45rem;width:38px;height:38px}
+#contact .draft{margin:1rem 0 1.4rem}
+#contact .reach{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+#contact .btn{font-size:.96rem;padding:.8rem .25rem;border-color:var(--ink);min-height:48px}
+#contact .note{margin:.95rem 0 0;font-size:.87rem}
+#contact .select select{padding-right:2rem}
+@media(min-width:851px) and (max-width:1100px){
+ .planner .wrap{gap:3vw;grid-template-columns:.83fr 1.17fr}
+ .plannerText h1{font-size:clamp(3.6rem,6.3vw,4.6rem)}
+}
+@media(max-width:850px){
+ .planner .wrap{padding:6.45rem 0 2rem}
+ .plannerText h1{font-size:clamp(2.45rem,7.5vw,4rem);margin:.2rem 0 1.3rem}
+ .plannerText h1 em{display:inline}
+ .plannerText h1 em:before{content:none}
+ .plannerText .advisor,.plannerText .eyebrow{display:none}
+ #plan{max-width:none;padding:clamp(18px,4.5vw,32px)}
+ .field input[type=date]{padding-inline:.4rem;display:block;appearance:none;min-height:46px}
+ #plan .duo.dates{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+}
+@media(max-width:495px){
+ #plan h2{font-size:2rem;margin:.95rem 0}
+ #plan .read{padding:.95rem}
+ #plan .metrics{display:flex;gap:.45rem;font-size:.86rem}
+ #plan .steps button{font-size:.9rem}
+ #plan .specific{font-size:.9rem}
+ #plan .line{flex-wrap:wrap;gap:.2rem .5rem}
+ #plan .field{font-size:.88rem}
+ #plan .duo:not(.dates){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #plan .read strong{font-size:2.25rem}
+ #plan .result strong{font-size:2rem}
+ #plan .btn{font-size:.95rem}
+ .field input[type=date]{font-size:.93rem}
+}
+@media(max-width:395px){
+ #plan .duo.dates{grid-template-columns:1fr;gap:0}
+ #contact .btn{font-size:.88rem;white-space:normal}
+}
+
+#use:disabled{cursor:default;color:inherit}
+#plan .result:only-child{font-size:.95rem}
+#plan .note:last-child{margin-bottom:0}
+#contact .draft{border-left:2px solid #92a38e;padding-left:.9rem;color:#425244}
+@media(max-width:440px){
+ #plan .metrics{align-items:baseline}
+ #plan .metrics div:first-child{white-space:nowrap}
+ #plan .metrics div:last-child{text-align:right}
+}
+html{scroll-behavior:auto}
+@media(min-width:851px){
+ .planner .wrap{padding-top:clamp(116px,max(9.3vw,14.5vh),195px)}
+ #plan{align-self:start}
+ .plannerText{align-self:start;margin-top:clamp(65px,13vh,160px)}
+}
